@@ -27,6 +27,9 @@ jobs:
         exclude:
           - laravel: 13.*
             php: '8.2'
+          # Laravel 12 still calls spl_object_hash(), which PHP 8.6 deprecates
+          - laravel: 12.*
+            php: '8.6'
 
     name: Php${{ matrix.php }} - Laravel${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
 
